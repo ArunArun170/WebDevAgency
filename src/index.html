@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev Agency - High-Performance Websites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="./output.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body
+    class="font-inter bg-white text-slate-900 dark:bg-[#030617] dark:text-white transition-colors duration-300 overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-600">
+    <!-- Background Decorations -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div
+            class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-blue-100/50 dark:bg-blue-900/20 rounded-full blur-3xl animate-blob">
+        </div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-100/50 dark:bg-indigo-900/20 rounded-full blur-3xl animate-blob"
+            style="animation-delay: 2s"></div>
+        <div class="absolute top-[40%] left-[20%] w-[300px] h-[300px] bg-purple-100/50 dark:bg-purple-900/20 rounded-full blur-3xl animate-blob"
+            style="animation-delay: 4s"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <span
+                        class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text text-transparent">WebDev
+                        Agency</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <button
+                        class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200">Home</button>
+                    <button
+                        class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200">About</button>
+                    <button
+                        class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200">Services</button>
+                    <button
+                        class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200">Contact</button>
+                    <!-- Dark Mode Toggle -->
+                    <button type="button"
+                        class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 relative w-10 h-10 flex items-center justify-center overflow-hidden"
+                        aria-label="Toggle dark mode" id="dark-mode-toggle">
+                        <i data-lucide="moon"
+                            class="w-5 h-5 text-gray-700 dark:text-gray-300 transition-all duration-500 dark:-translate-y-12 dark:opacity-0"></i>
+                        <i data-lucide="sun"
+                            class="w-5 h-5 text-yellow-500 absolute transition-all duration-500 translate-y-12 opacity-0 dark:translate-y-0 dark:opacity-100"></i>
+                    </button>
+                    <button
+                        class="px-6 py-2 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-lg shadow-md">Get
+                        Started</button>
+                </div>
+                <div class="flex items-center space-x-2 md:hidden">
+                    <button type="button"
+                        class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 relative w-10 h-10 flex items-center justify-center overflow-hidden"
+                        aria-label="Toggle dark mode" id="dark-mode-toggle-mobile">
+                        <i data-lucide="moon"
+                            class="w-5 h-5 text-gray-700 dark:text-gray-300 transition-all duration-500 dark:-translate-y-12 dark:opacity-0"></i>
+                        <i data-lucide="sun"
+                            class="w-5 h-5 text-yellow-500 absolute transition-all duration-500 translate-y-12 opacity-0 dark:translate-y-0 dark:opacity-100"></i>
+                    </button>
+                    <button
+                        class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200"
+                        id="mobile-menu-toggle">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden transition-all duration-300 ease-in-out max-h-0 opacity-0 overflow-hidden"
+            id="mobile-menu">
+            <div
+                class="px-4 pt-2 pb-4 space-y-2 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-gray-800">
+                <button
+                    class="block w-full text-left px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">Home</button>
+                <button
+                    class="block w-full text-left px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">About</button>
+                <button
+                    class="block w-full text-left px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">Services</button>
+                <button
+                    class="block w-full text-left px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">Contact</button>
+                <button
+                    class="block w-full px-6 py-2 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-lg shadow-md text-center">Get
+                    Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home"
+        class="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 transition-colors duration-300">
+        <div class="absolute top-20 right-10 w-72 h-72 bg-indigo-400/20 dark:bg-indigo-600/10 rounded-full blur-3xl">
+        </div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-cyan-400/20 dark:bg-cyan-600/10 rounded-full blur-3xl">
+        </div>
+        <div class="relative max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block">
+                        <span
+                            class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-full text-sm font-medium">🚀
+                            Premium Web Solutions</span>
+                    </div>
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white leading-tight">
+                        We Build <span
+                            class="bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text text-transparent">High-Performance</span>
+                        Websites</h1>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl">Transform your
+                        digital presence with cutting-edge web solutions. We create stunning, scalable, and
+                        SEO-optimized websites that drive results and exceed expectations.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button
+                            class="group px-8 py-4 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-xl hover:from-indigo-700 hover:to-indigo-800 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                            Start Your Project
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="lucide lucide-arrow-right w-5 h-5 group-hover:translate-x-1 transition-transform">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </button>
+                        <button
+                            class="group px-8 py-4 bg-white dark:bg-slate-800 text-gray-900 dark:text-white border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-indigo-600 dark:hover:border-indigo-500 transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-play w-5 h-5">
+                                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                            </svg>
+                            View Services
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-8 pt-8">
+                        <div>
+                            <div class="text-3xl font-bold text-gray-900 dark:text-white">500+</div>
+                            <div class="text-gray-600 dark:text-gray-400">Projects Completed</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-gray-900 dark:text-white">98%</div>
+                            <div class="text-gray-600 dark:text-gray-400">Client Satisfaction</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-gray-900 dark:text-white">50+</div>
+                            <div class="text-gray-600 dark:text-gray-400">Team Members</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative hidden lg:block">
+                    <div class="relative">
+                        <div class="relative w-full h-[500px]">
+                            <div
+                                class="absolute top-10 right-10 w-64 h-40 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 transform rotate-3 hover:rotate-0 transition-transform duration-300">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-cyan-500 rounded-lg mb-4">
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded"></div>
+                                    <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-20 left-10 w-72 h-48 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 transform -rotate-2 hover:rotate-0 transition-transform duration-300">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-indigo-500 rounded-full">
+                                    </div>
+                                    <div class="space-y-1 flex-1">
+                                        <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
+                                        <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded w-1/2"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded"></div>
+                                    <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded"></div>
+                                    <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-5/6"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute top-40 left-1/2 w-20 h-20 bg-gradient-to-br from-indigo-500 to-cyan-500 rounded-full opacity-50 blur-xl animate-pulse">
+                            </div>
+                            <div
+                                class="absolute bottom-40 right-20 w-16 h-16 bg-gradient-to-br from-cyan-500 to-indigo-500 rounded-full opacity-50 blur-xl animate-pulse delay-75">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="aspect-square bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 p-1">
+                            <div
+                                class="w-full h-full bg-white dark:bg-slate-800 rounded-2xl p-8 flex items-center justify-center">
+                                <div class="text-center space-y-6">
+                                    <div
+                                        class="w-32 h-32 mx-auto bg-gradient-to-br from-indigo-600 to-cyan-500 rounded-3xl flex items-center justify-center">
+                                        <span class="text-6xl">🚀</span>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mx-auto"></div>
+                                        <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mx-auto"></div>
+                                        <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3 mx-auto"></div>
+                                    </div>
+                                    <div class="flex justify-center gap-2">
+                                        <div class="w-16 h-16 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl"></div>
+                                        <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-xl"></div>
+                                        <div class="w-16 h-16 bg-cyan-100 dark:bg-cyan-900/30 rounded-xl"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute -z-10 top-8 -right-8 w-full h-full bg-gradient-to-br from-indigo-200 to-cyan-200 dark:from-indigo-900/30 dark:to-cyan-900/30 rounded-2xl">
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-indigo-600 dark:text-indigo-400 font-semibold">ABOUT US</span>
+                        <h2 class="mt-3 text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white">Your Trusted
+                            Digital Partner</h2>
+                    </div>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">We are a team of passionate
+                        developers, designers, and digital strategists dedicated to creating exceptional web
+                        experiences. Our mission is to help businesses thrive in the digital landscape with innovative
+                        solutions and cutting-edge technology.</p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">With years of experience and
+                        hundreds of successful projects, we bring expertise, creativity, and dedication to every client
+                        partnership.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+                        <div
+                            class="group p-6 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-indigo-950/30 rounded-xl hover:shadow-lg transition-all duration-300 border border-transparent hover:border-indigo-200 dark:hover:border-indigo-800">
+                            <div
+                                class="w-12 h-12 bg-indigo-600 dark:bg-indigo-500 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-zap w-6 h-6 text-white">
+                                    <path
+                                        d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-gray-900 dark:text-white mb-2">Fast Performance</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Lightning-fast load times and optimized
+                                code</p>
+                        </div>
+                        <div
+                            class="group p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-slate-800 dark:to-purple-950/30 rounded-xl hover:shadow-lg transition-all duration-300 border border-transparent hover:border-purple-200 dark:hover:border-purple-800">
+                            <div
+                                class="w-12 h-12 bg-purple-600 dark:bg-purple-500 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-palette w-6 h-6 text-white">
+                                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                                    <path
+                                        d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-gray-900 dark:text-white mb-2">Modern Design</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Beautiful UI/UX that users love</p>
+                        </div>
+                        <div
+                            class="group p-6 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-slate-800 dark:to-cyan-950/30 rounded-xl hover:shadow-lg transition-all duration-300 border border-transparent hover:border-cyan-200 dark:hover:border-cyan-800">
+                            <div
+                                class="w-12 h-12 bg-cyan-600 dark:bg-cyan-500 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-trending-up w-6 h-6 text-white">
+                                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                    <polyline points="16 7 22 7 22 13"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-gray-900 dark:text-white mb-2">SEO Optimized</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Rank higher and reach more customers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Our Services Section -->
+    <section id="services"
+        class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-indigo-600 dark:text-indigo-400 font-semibold">WHAT WE DO</span>
+                <h2 class="mt-3 text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white">Our Services</h2>
+                <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Comprehensive web solutions
+                    tailored to your business needs</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1: Website Development -->
+                <div
+                    class="group relative bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-code-xml w-8 h-8 text-white">
+                            <path d="m18 16 4-4-4-4"></path>
+                            <path d="m6 8-4 4 4 4"></path>
+                            <path d="m14.5 4-5 16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Website Development</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">Custom-built websites with clean
+                        code, modern frameworks, and scalable architecture.</p>
+                    <button
+                        class="group/link inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold hover:gap-3 transition-all duration-200">
+                        Learn More
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-right w-4 h-4 group-hover/link:translate-x-1 transition-transform">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/30 dark:to-blue-950/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10">
+                    </div>
+                </div>
+
+                <!-- Service 2: UI/UX Design -->
+                <div
+                    class="group relative bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-palette w-8 h-8 text-white">
+                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                            <path
+                                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">UI/UX Design</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">Beautiful, intuitive interfaces
+                        designed with your users and business goals in mind.</p>
+                    <button
+                        class="group/link inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold hover:gap-3 transition-all duration-200">
+                        Learn More
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-right w-4 h-4 group-hover/link:translate-x-1 transition-transform">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10">
+                    </div>
+                </div>
+
+                <!-- Service 3: E-commerce Development -->
+                <div
+                    class="group relative bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-shopping-cart w-8 h-8 text-white">
+                            <circle cx="8" cy="21" r="1"></circle>
+                            <circle cx="19" cy="21" r="1"></circle>
+                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">E-commerce Development</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">Powerful online stores with secure
+                        payments, inventory management, and analytics.</p>
+                    <button
+                        class="group/link inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold hover:gap-3 transition-all duration-200">
+                        Learn More
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-right w-4 h-4 group-hover/link:translate-x-1 transition-transform">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-cyan-50 to-teal-50 dark:from-cyan-950/30 dark:to-teal-950/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10">
+                    </div>
+                </div>
+
+                <!-- Service 4: SEO Optimization -->
+                <div
+                    class="group relative bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-search w-8 h-8 text-white">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">SEO Optimization</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">Boost your visibility and rankings
+                        with comprehensive SEO strategies and implementation.</p>
+                    <button
+                        class="group/link inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold hover:gap-3 transition-all duration-200">
+                        Learn More
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-right w-4 h-4 group-hover/link:translate-x-1 transition-transform">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10">
+                    </div>
+                </div>
+
+                <!-- Service 5: Website Maintenance -->
+                <div
+                    class="group relative bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-wrench w-8 h-8 text-white">
+                            <path
+                                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Website Maintenance</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">Keep your site running smoothly
+                        with regular updates, backups, and technical support.</p>
+                    <button
+                        class="group/link inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold hover:gap-3 transition-all duration-200">
+                        Learn More
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-right w-4 h-4 group-hover/link:translate-x-1 transition-transform">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-950/30 dark:to-red-950/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10">
+                    </div>
+                </div>
+
+                <!-- Service 6: Performance Optimization -->
+                <div
+                    class="group relative bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-violet-500 to-purple-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-gauge w-8 h-8 text-white">
+                            <path d="m12 14 4-4"></path>
+                            <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Performance Optimization</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">Lightning-fast load times through
+                        code optimization, caching, and CDN implementation.</p>
+                    <button
+                        class="group/link inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold hover:gap-3 transition-all duration-200">
+                        Learn More
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-right w-4 h-4 group-hover/link:translate-x-1 transition-transform">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-indigo-600 dark:text-indigo-400 font-semibold">CONTACT US</span>
+                <h2 class="mt-3 text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white">Get In Touch</h2>
+                <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Ready to start your project?
+                    Let's talk about how we can help your business grow.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div
+                    class="bg-gradient-to-br from-gray-50 to-blue-50 dark:from-slate-800 dark:to-indigo-950/30 rounded-2xl p-8 shadow-lg">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name"
+                                class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Name *</label>
+                            <input type="text" id="name" name="name"
+                                class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent outline-none transition-all duration-200 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
+                                placeholder="Your name" required="">
+                        </div>
+                        <div>
+                            <label for="email"
+                                class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Email
+                                *</label>
+                            <input type="email" id="email" name="email"
+                                class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent outline-none transition-all duration-200 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
+                                placeholder="your@email.com" required="">
+                        </div>
+                        <div>
+                            <label for="subject"
+                                class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject"
+                                class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent outline-none transition-all duration-200 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
+                                placeholder="Project inquiry">
+                        </div>
+                        <div>
+                            <label for="message"
+                                class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Message
+                                *</label>
+                            <textarea id="message" name="message" rows="6"
+                                class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent outline-none transition-all duration-200 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 resize-none"
+                                placeholder="Tell us about your project..." required=""></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full px-8 py-4 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-lg hover:from-indigo-700 hover:to-indigo-800 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 font-semibold">
+                            Send Message
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-send w-5 h-5">
+                                <path
+                                    d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z">
+                                </path>
+                                <path d="m21.854 2.147-10.94 10.939"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Contact Information</h3>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-8">Have a question or want to work
+                            together? We'd love to hear from you. Send us a message and we'll respond as soon as
+                            possible.</p>
+                    </div>
+                    <div class="space-y-6">
+                        <div
+                            class="flex items-start gap-4 p-6 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-slate-800 dark:to-indigo-950/30 rounded-xl">
+                            <div
+                                class="w-12 h-12 bg-indigo-600 dark:bg-indigo-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-mail w-6 h-6 text-white">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Email</h4>
+                                <a href="mailto:hello@webdevagency.com"
+                                    class="text-indigo-600 dark:text-indigo-400 hover:underline">hello@webdevagency.com</a>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-start gap-4 p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-slate-800 dark:to-purple-950/30 rounded-xl">
+                            <div
+                                class="w-12 h-12 bg-purple-600 dark:bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-phone w-6 h-6 text-white">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Phone</h4>
+                                <a href="tel:+1234567890"
+                                    class="text-purple-600 dark:text-purple-400 hover:underline">+1 (234) 567-890</a>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-start gap-4 p-6 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-slate-800 dark:to-cyan-950/30 rounded-xl">
+                            <div
+                                class="w-12 h-12 bg-cyan-600 dark:bg-cyan-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-map-pin w-6 h-6 text-white">
+                                    <path
+                                        d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                                    </path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Office</h4>
+                                <p class="text-gray-600 dark:text-gray-400">123 Tech Street, Silicon Valley<br>CA 94025,
+                                    United States</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="p-6 bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-slate-800 dark:to-indigo-950/30 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700">
+                        <h4 class="font-semibold text-gray-900 dark:text-white mb-4">Business Hours</h4>
+                        <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                            <div class="flex justify-between">
+                                <span>Monday - Friday</span>
+                                <span class="font-semibold">9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Saturday</span>
+                                <span class="font-semibold">10:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Sunday</span>
+                                <span class="font-semibold">Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 dark:bg-slate-950 text-gray-300 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="space-y-4">
+                    <h3
+                        class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                        WebDev Agency</h3>
+                    <p class="text-gray-400 leading-relaxed">Creating exceptional digital experiences that help
+                        businesses grow and succeed in the modern web.</p>
+                    <div class="flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-mail w-4 h-4 text-indigo-400">
+                            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                        <a href="mailto:hello@webdevagency.com"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors">hello@webdevagency.com</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><button class="text-gray-400 hover:text-indigo-400 transition-colors">Home</button></li>
+                        <li><button class="text-gray-400 hover:text-indigo-400 transition-colors">About Us</button></li>
+                        <li><button class="text-gray-400 hover:text-indigo-400 transition-colors">Services</button></li>
+                        <li><button class="text-gray-400 hover:text-indigo-400 transition-colors">Contact</button></li>
+                        <li><a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">Website
+                                Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">UI/UX Design</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">E-commerce</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">SEO
+                                Optimization</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">Maintenance</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+                    <p class="text-gray-400 mb-6">Stay connected and get the latest updates</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-slate-800 hover:bg-indigo-600 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+                            aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-facebook w-5 h-5">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-slate-800 hover:bg-cyan-600 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+                            aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-twitter w-5 h-5">
+                                <path
+                                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-slate-800 hover:bg-pink-600 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+                            aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-instagram w-5 h-5">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+                            aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-linkedin w-5 h-5">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect width="4" height="12" x="2" y="9"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-slate-800 hover:bg-gray-600 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+                            aria-label="GitHub">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-github w-5 h-5">
+                                <path
+                                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                                </path>
+                                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-400 text-sm">© 2026 WebDev Agency. All rights reserved.</p>
+                    <div class="flex gap-6 text-sm">
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        console.log("Lucide icons created");
+
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuToggle && mobileMenu) {
+            mobileMenuToggle.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('max-h-0');
+                if (isOpen) {
+                    mobileMenu.classList.add('max-h-0', 'opacity-0');
+                    mobileMenu.classList.remove('max-h-96', 'opacity-100');
+                } else {
+                    mobileMenu.classList.remove('max-h-0', 'opacity-0');
+                    mobileMenu.classList.add('max-h-96', 'opacity-100');
+                }
+            });
+        }
+
+        // Dark Mode Logic
+        const html = document.documentElement;
+        const darkModeToggles = [
+            document.getElementById('dark-mode-toggle'),
+            document.getElementById('dark-mode-toggle-mobile')
+        ];
+
+        console.log("Found dark mode toggles:", darkModeToggles.filter(t => t !== null).length);
+
+        // Function to apply theme
+        function applyTheme(theme) {
+            console.log("Applying theme:", theme);
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                localStorage.theme = 'dark';
+            } else {
+                html.classList.remove('dark');
+                localStorage.theme = 'light';
+            }
+        }
+
+        // Initial check
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            applyTheme('dark');
+        } else {
+            applyTheme('light');
+        }
+
+        // Toggle Event Listeners
+        darkModeToggles.forEach(toggle => {
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    console.log("Toggle clicked");
+                    const isDark = html.classList.contains('dark');
+                    applyTheme(isDark ? 'light' : 'dark');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
